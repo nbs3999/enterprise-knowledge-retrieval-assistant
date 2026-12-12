@@ -60,14 +60,17 @@ class GraphStore:
                 shutil.rmtree(f, ignore_errors=True) if f.is_dir() else f.unlink(missing_ok=True)
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         # One open handle per file path per process: close any previous handle before reopening.
-        prev = _OPEN.pop(self.path, None)
-        if prev is not None:
-            try:
-                prev.close()
-            except Exception:  # noqa: BLE001 — already closed
-                pass
+        # In-memory databases are independent objects; only file paths need the single-handle guard.
+        if self.path != ":memory:":
+            prev = _OPEN.pop(self.path, None)
+            if prev is not None:
+                try:
+                    prev.close()
+                except Exception:  # noqa: BLE001 — already closed
+                    pass
         self.db = lb.Database(self.path)
-        _OPEN[self.path] = self.db
+        if self.path != ":memory:":
+            _OPEN[self.path] = self.db
         self.conn = lb.Connection(self.db)
         for stmt in SCHEMA:
             self.conn.execute(stmt)

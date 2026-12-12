@@ -114,12 +114,15 @@ if not ss.history:
     st.title("How can I help with a support issue?")
     st.caption("Answers come from manuals, FAQs and historical tickets, always with citations — or “I don't know” when the "
                "documentation doesn't say. A human reviews every answer before it is sent to the customer.")
-    slot = st.empty()
-    picked = slot.pills("Try asking", list(shared.SUGGESTIONS), label_visibility="collapsed", key="suggest")
-    if picked:
-        prompt = shared.SUGGESTIONS[picked]
-    if prompt:
-        slot.empty()
+    picked_q = shared.sample_pick("empty")
+    if picked_q:
+        prompt = picked_q
+
+if ss.history:
+    with st.popover("Sample questions", icon=":material/lightbulb:"):
+        popover_q = shared.sample_pick("pop")
+        if popover_q:
+            prompt = popover_q
 
 # ----------------------------------------------------------------------------- history
 for n, turn in enumerate(ss.history):

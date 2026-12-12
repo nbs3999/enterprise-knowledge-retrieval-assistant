@@ -15,7 +15,7 @@ shared.init_state()
 pages = [
     st.Page("app_pages/chat.py", title="Chat", icon=":material/chat:", default=True),
     st.Page("app_pages/inspector.py", title="Pipeline inspector", icon=":material/timeline:"),
-    st.Page("app_pages/graph.py", title="Knowledge graph", icon=":material/hub:"),
+    st.Page("app_pages/knowledge_graph.py", title="Knowledge graph", icon=":material/hub:"),
     st.Page("app_pages/knowledge_base.py", title="Knowledge base", icon=":material/library_books:"),
     st.Page("app_pages/evaluation.py", title="Evaluation", icon=":material/analytics:"),
     st.Page("app_pages/reliability.py", title="Reliability", icon=":material/shield:"),
