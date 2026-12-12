@@ -1,0 +1,16 @@
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v1", "k": 3, "precision": 0.567, "recall": 0.825, "hit_rate": 0.9, "evidence_recall": 0.85, "best_gate_error": 0.193, "best_cutoff": 0.478}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v1", "k": 4, "precision": 0.508, "recall": 0.9, "hit_rate": 0.95, "evidence_recall": 0.85, "best_gate_error": 0.193, "best_cutoff": 0.478}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v1", "k": 5, "precision": 0.471, "recall": 0.975, "hit_rate": 1, "evidence_recall": 0.85, "best_gate_error": 0.193, "best_cutoff": 0.478}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v1", "k": 8, "precision": 0.362, "recall": 1.0, "hit_rate": 1, "evidence_recall": 0.85, "best_gate_error": 0.193, "best_cutoff": 0.478}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v2", "k": 3, "precision": 0.554, "recall": 1.0, "hit_rate": 1, "evidence_recall": 0.95, "best_gate_error": 0.0, "best_cutoff": 0.411}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v2", "k": 4, "precision": 0.45, "recall": 1.0, "hit_rate": 1, "evidence_recall": 0.95, "best_gate_error": 0.0, "best_cutoff": 0.411}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v2", "k": 5, "precision": 0.417, "recall": 1.0, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.0, "best_cutoff": 0.411}
+{"embed_model": "sentence-transformers/all-MiniLM-L6-v2", "version": "v2", "k": 8, "precision": 0.358, "recall": 1.0, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.0, "best_cutoff": 0.411}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v1", "k": 3, "precision": 0.508, "recall": 0.775, "hit_rate": 0.8, "evidence_recall": 0.7, "best_gate_error": 0.15, "best_cutoff": 0.733}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v1", "k": 4, "precision": 0.492, "recall": 0.875, "hit_rate": 0.95, "evidence_recall": 0.75, "best_gate_error": 0.15, "best_cutoff": 0.733}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v1", "k": 5, "precision": 0.472, "recall": 0.95, "hit_rate": 0.95, "evidence_recall": 0.9, "best_gate_error": 0.15, "best_cutoff": 0.733}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v1", "k": 8, "precision": 0.357, "recall": 1.0, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.15, "best_cutoff": 0.733}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v2", "k": 3, "precision": 0.55, "recall": 0.975, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.143, "best_cutoff": 0.512}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v2", "k": 4, "precision": 0.488, "recall": 0.975, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.143, "best_cutoff": 0.512}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v2", "k": 5, "precision": 0.428, "recall": 1.0, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.143, "best_cutoff": 0.512}
+{"embed_model": "BAAI/bge-small-en-v1.5", "version": "v2", "k": 8, "precision": 0.357, "recall": 1.0, "hit_rate": 1, "evidence_recall": 1, "best_gate_error": 0.143, "best_cutoff": 0.512}

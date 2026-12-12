@@ -1,0 +1,13 @@
+{
+  "corpus_version": "synthetic-v1",
+  "documents": [
+    {"path": "manuals/x200-server-manual-rev2.1.md", "type": "manual", "product": "X200", "revision": "2.1", "date": "2025-06", "status": "current", "access_tier": "L1"},
+    {"path": "manuals/x200-server-manual-rev1.0.md", "type": "manual", "product": "X200", "revision": "1.0", "date": "2022-01", "status": "superseded", "superseded_by": "x200-server-manual-rev2.1.md", "access_tier": "L1"},
+    {"path": "manuals/bmc-firmware-3.4.0-release-notes.md", "type": "release_notes", "product": "X200", "revision": "3.4.0", "date": "2025-05", "status": "current", "access_tier": "L1"},
+    {"path": "manuals/r7-router-manual.md", "type": "manual", "product": "R7", "revision": "3", "date": "2024-11", "status": "current", "access_tier": "L1"},
+    {"path": "faqs/faq-warranty-rma.md", "type": "faq", "product": "X200,R7", "date": "2025-01", "status": "current", "access_tier": "L1"},
+    {"path": "faqs/faq-community-tips.md", "type": "faq", "product": "X200,R7", "date": "2025-02", "status": "unverified", "access_tier": "L1"},
+    {"path": "restricted/escalation-runbook-l2.md", "type": "runbook", "product": "X200", "date": "2025-03", "status": "current", "access_tier": "L2"},
+    {"path": "tickets/tickets.jsonl", "type": "ticket", "product": "X200,R7", "date": "2024-08 to 2025-08", "status": "resolved", "access_tier": "L1"}
+  ]
+}
