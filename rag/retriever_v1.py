@@ -3,6 +3,8 @@
 V1 deliberately: ignores document status (current vs superseded), does no keyword matching and
 has no prompt-injection guard. Those are exactly the behaviours V2 changes.
 """
+import time
+
 import faiss
 import numpy as np
 
@@ -21,6 +23,8 @@ class RetrieverV1:
         self.index = faiss.IndexFlatIP(self.vecs.shape[1])
         self.index.add(self.vecs)
         self.notes: list[str] = []
+        self.trace: dict = {}
+        self.facts: list[dict] = []
 
     def dense(self, query: str, n: int, user_tier: str) -> list[tuple[int, float]]:
         """Return (chunk_index, cosine) for the best n chunks the tier may see."""
@@ -35,7 +39,20 @@ class RetrieverV1:
                     break
         return out
 
+    def _row(self, i: int, score: float) -> dict:
+        c = self.chunks[i]
+        return {"chunk_id": c.chunk_id, "heading": c.heading, "source": c.source, "score": round(score, 3),
+                "status": c.meta.get("status")}
+
     def search(self, query: str, k: int = 5, user_tier: str = "L1") -> list[tuple[Chunk, float]]:
         """Return up to k (chunk, cosine) pairs, best first. Access filtering happens before ranking."""
-        self.notes = []
-        return [(self.chunks[i], s) for i, s in self.dense(query, k, user_tier)]
+        self.notes, self.facts = [], []
+        t0 = time.perf_counter()
+        hits = self.dense(query, k, user_tier)
+        allowed = sum(c.meta.get("access_tier") in ACCESS_LEVELS[user_tier] for c in self.chunks)
+        self.trace = {
+            "dense": {"hits": [self._row(i, s) for i, s in hits], "ms": round((time.perf_counter() - t0) * 1000, 1)},
+            "guards": {"access_removed": len(self.chunks) - allowed, "tier": user_tier, "quarantined": [], "conflicts": [],
+                       "note": "V1 has no status awareness, injection guard or conflict detection."},
+        }
+        return [(self.chunks[i], s) for i, s in hits]

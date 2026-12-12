@@ -41,14 +41,23 @@ when the information is not available.
   - Manuals: split on procedure steps and section headings.
   - Wiki / FAQ: split on section headers.
   - Tickets: one chunk per ticket (problem + resolution), kept whole where possible.
+- **Knowledge graph (V3):** open-source embedded graph database **Ladybug** (maintained fork of KuzuDB; listed in
+  awesome-graph-universe), openCypher. Nodes: Doc, Chunk, Entity (closed catalog: products, error codes, components, firmware,
+  tickets, procedures). Relations are extracted by an LLM over the closed catalog and a closed predicate list, cached in
+  `data/graph/triples.json`. Every edge carries the access tier and status of its evidence passage; traversal filters on both.
+  Chunks containing injection phrases are never extracted into the graph.
 - **Context assembly:** a fixed, guaranteed share of the context budget is reserved for the top-scoring source.
 - **"I don't know":** returned when the top retrieval score is below a cutoff tuned on the golden set.
   Tune against false "I don't know" versus low-confidence hallucination. Do not use a round number without evidence.
 
 ## 5. Versions
 - **V1 — dense baseline:** FAISS over embeddings of structure-aware chunks.
-- **V2 — hybrid:** BM25 + dense with fusion, plus re-ranking and a tuned cutoff.
-- V2 must change measurable retrieval behaviour versus V1. A cosmetic change does not count.
+- **V2 — hybrid:** BM25 + dense with RRF fusion, status-aware ranking (superseded documents last, conflicts surfaced),
+  injection quarantine, guarded prompt, citation enforcement, tuned cutoff.
+- **V3 — GraphRAG:** V2 seeds + multi-hop expansion over a knowledge graph (Ladybug, openCypher). Seed entities come from the
+  query and the best passage; 1–2 hop traversal returns directed facts and their evidence passages, which are added to the context.
+  Graph expansion can add context but never raises the confidence gate. If the graph database fails, V3 degrades to V2.
+- Each version must change retrieval behaviour that the golden set can measure. Rollback chain: V3 → V2 → V1.
 
 ## 6. Reliability (each must be demonstrable live and reproducible from the CLI or tests)
 - **Rollback:** switch the active pipeline from V2 back to V1 and show retrieval behaviour changing.
@@ -111,11 +120,19 @@ enterprise-rag-assistant/
 │   ├── manuals/            # synthetic / public PDFs
 │   ├── faqs/
 │   └── tickets/
+├── ui/                     # dashboard modules (theme, pipeline inspector, graph view)
+├── .streamlit/config.toml  # dark theme
+├── graph/
+│   ├── entities.py         # closed entity catalog
+│   ├── extract.py          # LLM relation extraction (cached, closed vocabulary)
+│   └── store.py            # Ladybug graph store + Cypher queries
 ├── rag/
 │   ├── ingestion.py        # PDF / FAQ / ticket extraction + structure-aware chunking
 │   ├── embeddings.py
 │   ├── retriever_v1.py     # dense FAISS baseline
-│   └── retriever_v2.py     # hybrid BM25 + FAISS (+ re-rank / cutoff)
+│   ├── retriever_v2.py     # hybrid BM25 + FAISS (+ guards / cutoff)
+│   ├── retriever_v3.py     # GraphRAG: V2 + multi-hop graph expansion
+│   └── pipeline.py         # Copilot: retrieval -> gate -> router -> LLM -> post-check, with trace
 ├── reliability/
 │   ├── rollback.py         # switch active pipeline version
 │   ├── fallback.py         # fallback on retriever / model failure or timeout
@@ -137,7 +154,7 @@ evaluation code depend on signatures, not internals.
 - **Person 4 — Frontend and integration:** Streamlit UI (build on mock responses first, then connect the real backend),
   API integration, README, demo.
 
-UI tabs: 💬 AI Assistant · 📚 Knowledge Base · 📊 Evaluation · ⚙️ Reliability.
+UI tabs: 💬 Copilot · 🔬 Pipeline Inspector (every step of a question, V1/V2/V3 side by side) · 🕸️ Knowledge Graph · 📚 Knowledge Base · 📊 Evaluation · ⚙️ Reliability.
 
 ## 13. Master "Done" checklist
 - [ ] Working RAG assistant
@@ -172,19 +189,23 @@ UI tabs: 💬 AI Assistant · 📚 Knowledge Base · 📊 Evaluation · ⚙️ R
 Setup: `pip install -r requirements.txt` and put `OPENROUTER_API_KEY=...` in `.env` (gitignored).
 - Run app: `streamlit run app.py`
 - Tests (offline, free): `python -m pytest tests -q`
-- Evaluate, retrieval + gate only (free): `python -m evaluation.evaluate --version both`
-- Evaluate with LLM + judge (costs a few cents): `python -m evaluation.evaluate --version both --llm`
+- Evaluate, retrieval + gate only (free): `python -m evaluation.evaluate --version all` (add `--k 2` for a tight-budget stress test)
+- Evaluate with LLM + judge (costs a few cents): `python -m evaluation.evaluate --version all --llm`
+- Build / refresh graph relations (LLM, cached): `python -m graph.extract`
 - Tune cutoffs: `python -m evaluation.tune_cutoff`
 - Hyperparameter sweep (free): `EMBED_MODEL=<hf model> python -m evaluation.sweep`
 - Red team: `python -m evaluation.red_team` (writes `evaluation/red_team_log.md`)
 - Reliability demo (rollback, fallback, router): `python -m reliability.demo` (`--no-llm` for free)
-- Rollback CLI: `python -m reliability.rollback status|promote v2|rollback`
+- Rollback CLI: `python -m reliability.rollback status|promote v3|rollback`
 
 ## Constraints
 - The OpenRouter key only reaches Anthropic models (org guardrail blocks OpenAI/Mistral/Llama). The two routed models are
   `anthropic/claude-haiku-5.5` (cheap) and `anthropic/claude-sonnet-5.5` (strong): two different models, one provider.
 - Retrieval metrics are document-level plus a chunk-level `evidence` check. Agent override rate cannot be measured offline;
   `override_proxy` is the stand-in and is labelled as such.
+- The graph is in-memory by default (rebuilt in <1 s from `data/graph/triples.json`); set `GRAPH_DB_PATH` to persist it.
+- LLM-extracted relations are noisy (e.g. an edge like E503 FIXED_BY PSU-1 comes from a conditional step). Graph facts are shown to
+  the model with the rule to rely on one only if its evidence passage states it.
 - V1 intentionally has no injection guard, no status awareness and no citation enforcement. Rolling back to V1 therefore also
   rolls back those protections.
 

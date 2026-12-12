@@ -41,19 +41,20 @@ RETRIEVER_TIMEOUT_S = 10
 # Per-version top-k (kept per-version so each can be tuned). Evidence: evaluation/sweep_results.jsonl.
 # k=3 looked fine on document-level recall but missed the exact E503 section (chunk-level evidence recall 0.95,
 # and the confidence gate then refused the headline E503 question). k=5 gives evidence recall 1.0 for V2.
-TOP_K = {"v1": 5, "v2": 5}
+TOP_K = {"v1": 5, "v2": 5, "v3": 5}   # V3 = 5 hybrid seeds + up to 3 graph-added passages
 RRF_K = 60              # standard reciprocal-rank-fusion constant
 CANDIDATES = 15         # per-retriever candidate pool before fusion
 CONF_W_DENSE = 0.6      # confidence = 0.6 * cosine + 0.4 * query-term coverage
 CONF_W_COVER = 0.4
 TOP_SOURCE_SHARE = 0.4  # guaranteed share of the context character budget for the best chunk
 CONTEXT_CHAR_BUDGET = 3000
+CONTEXT_CHAR_BUDGET_V3 = 4800  # V3 carries up to 3 extra graph passages
 
 # Router
 COMPLEXITY_THRESHOLD = 2
 SPEND_CEILING_USD = float(os.environ.get("SPEND_CEILING_USD", "0.50"))
 
-DEFAULT_CUTOFFS = {"v1": 0.30, "v2": 0.30}
+DEFAULT_CUTOFFS = {"v1": 0.30, "v2": 0.30, "v3": 0.30}
 
 
 def cutoffs() -> dict:

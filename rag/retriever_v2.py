@@ -10,6 +10,7 @@ What changes versus V1 (all measurable on the golden set):
   6. Confidence = blend of dense cosine and query-term coverage, used for the "I don't know" gate.
 """
 import re
+import time
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -68,22 +69,31 @@ class RetrieverV2(RetrieverV1):
         return len(q & self.token_sets[idx]) / len(q) if q else 0.0
 
     def search(self, query: str, k: int = config.TOP_K["v2"], user_tier: str = "L1") -> list[tuple[Chunk, float]]:
-        self.notes = []
+        self.notes, self.facts = [], []
+        t0 = time.perf_counter()
         dense = self.dense(query, config.CANDIDATES, user_tier)
+        t1 = time.perf_counter()
         sparse = self.sparse(query, config.CANDIDATES, user_tier)
+        t2 = time.perf_counter()
         cos = dict(dense)
+        d_rank = {i: r + 1 for r, (i, _s) in enumerate(dense)}
+        s_rank = {i: r + 1 for r, (i, _s) in enumerate(sparse)}
 
         # Reciprocal rank fusion.
         fused: dict[int, float] = {}
         for ranking in (dense, sparse):
             for rank, (i, _s) in enumerate(ranking):
                 fused[i] = fused.get(i, 0.0) + 1.0 / (config.RRF_K + rank + 1)
+        fusion_rows = [{**self._row(i, v), "dense_rank": d_rank.get(i), "sparse_rank": s_rank.get(i), "rrf": round(v, 4)}
+                       for i, v in sorted(fused.items(), key=lambda kv: -kv[1])[:12]]
 
         # Quarantine chunks that try to instruct the model.
+        quarantined = []
         for i in list(fused):
             hits = detect_injection(self.chunks[i].text)
             if hits:
                 self.notes.append(f"QUARANTINED {self.chunks[i].chunk_id}: injection phrase {hits[0]!r}")
+                quarantined.append({"chunk_id": self.chunks[i].chunk_id, "phrase": hits[0]})
                 del fused[i]
 
         # Status-aware ordering: current content first, superseded content last.
@@ -92,6 +102,7 @@ class RetrieverV2(RetrieverV1):
             return (superseded, -fused[i])
 
         ranked = sorted(fused, key=sort_key)
+        demoted = [self.chunks[i].chunk_id for i in fused if self.chunks[i].meta.get("status") == "superseded"]
 
         # Conflict detection: a superseded chunk and a retained current chunk discuss the same error code.
         # The best such superseded chunk is appended (labelled SUPERSEDED) so the answer can surface the conflict
@@ -99,6 +110,7 @@ class RetrieverV2(RetrieverV1):
         top = ranked[:k]
         current_codes = {c for i in top if self.chunks[i].meta.get("status") != "superseded"
                          for c in error_codes(self.chunks[i].text)}
+        conflicts = []
         for i in ranked:
             ch = self.chunks[i]
             if ch.meta.get("status") != "superseded":
@@ -107,18 +119,33 @@ class RetrieverV2(RetrieverV1):
             if shared:
                 if i not in top:
                     top.append(i)
-                self.notes.append(
-                    f"CONFLICT on {sorted(shared)}: {ch.source} is SUPERSEDED by "
-                    f"{ch.meta.get('superseded_by')}; current document takes precedence.")
+                msg = (f"CONFLICT on {sorted(shared)}: {ch.source} is SUPERSEDED by "
+                       f"{ch.meta.get('superseded_by')}; current document takes precedence.")
+                self.notes.append(msg)
+                conflicts.append({"codes": sorted(shared), "stale": ch.chunk_id, "current": ch.meta.get("superseded_by")})
                 break
 
-        results = []
+        results, conf_rows = [], []
+        qvec = None
         for i in top:
             c = cos.get(i)
             if c is None:  # chunk came only from BM25: compute its cosine directly
-                c = float(self.vecs[i] @ self._qvec(query))
-            conf = config.CONF_W_DENSE * c + config.CONF_W_COVER * self.coverage(query, i)
+                qvec = qvec if qvec is not None else self._qvec(query)
+                c = float(self.vecs[i] @ qvec)
+            cov = self.coverage(query, i)
+            conf = config.CONF_W_DENSE * c + config.CONF_W_COVER * cov
             results.append((self.chunks[i], conf))
+            conf_rows.append({**self._row(i, conf), "cosine": round(c, 3), "coverage": round(cov, 3)})
+        allowed = sum(c.meta.get("access_tier") in ACCESS_LEVELS[user_tier] for c in self.chunks)
+        self.trace = {
+            "query_tokens": tokenize(query),
+            "dense": {"hits": [self._row(i, s) for i, s in dense[:8]], "ms": round((t1 - t0) * 1000, 1)},
+            "sparse": {"hits": [self._row(i, s) for i, s in sparse[:8]], "ms": round((t2 - t1) * 1000, 1)},
+            "fusion": {"rows": fusion_rows, "rrf_k": config.RRF_K},
+            "guards": {"access_removed": len(self.chunks) - allowed, "tier": user_tier, "quarantined": quarantined,
+                       "demoted_superseded": demoted, "conflicts": conflicts},
+            "confidence": conf_rows,
+        }
         return results
 
     def _qvec(self, query: str) -> np.ndarray:

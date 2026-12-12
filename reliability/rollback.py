@@ -12,7 +12,7 @@ import time
 from rag.config import STATE_DIR
 
 STATE_FILE = STATE_DIR / "active_version.json"
-VERSIONS = ("v1", "v2")
+VERSIONS = ("v1", "v2", "v3")
 
 
 class VersionManager:

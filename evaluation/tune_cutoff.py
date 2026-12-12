@@ -61,7 +61,7 @@ def main():
     dev, test = split(items)
     cp = Copilot(log=False)
     result = {"cutoffs": {}, "report": {}, "split": {"dev": [i["id"] for i in dev], "test": [i["id"] for i in test]}}
-    for v in ("v1", "v2"):
+    for v in ("v1", "v2", "v3"):
         sd, st = item_confidences(cp, v, dev), item_confidences(cp, v, test)
         cut = best_cutoff(sd)
         result["cutoffs"][v] = cut

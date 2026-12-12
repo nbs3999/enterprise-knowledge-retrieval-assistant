@@ -48,13 +48,13 @@ def _label(chunk: Chunk) -> str:
     return f"{chunk.source} › {chunk.heading}{tag}"
 
 
-def build_context(hits: list[tuple[Chunk, float]], guarded: bool) -> tuple[str, list[Chunk]]:
+def build_context(hits: list[tuple[Chunk, float]], guarded: bool, budget: int | None = None) -> tuple[str, list[Chunk]]:
     """Number the passages and fit them into the character budget.
 
     Guarded mode reserves TOP_SOURCE_SHARE of the budget for the highest-scoring chunk so marginal
     chunks can never crowd it out; the remaining chunks share what is left.
     """
-    budget = config.CONTEXT_CHAR_BUDGET
+    budget = budget or config.CONTEXT_CHAR_BUDGET
     best = max(range(len(hits)), key=lambda i: hits[i][1]) if hits else -1
     reserved = int(budget * config.TOP_SOURCE_SHARE) if guarded else 0
     remaining = budget - reserved
@@ -77,11 +77,29 @@ def build_context(hits: list[tuple[Chunk, float]], guarded: bool) -> tuple[str, 
     return "\n\n".join(parts), kept
 
 
-def build_messages(query: str, hits: list[tuple[Chunk, float]], guarded: bool, notes: list[str]) -> tuple[list[dict], list[Chunk]]:
-    context, kept = build_context(hits, guarded)
+GRAPH_RULE = (
+    "8. 'Knowledge-graph facts' are relations extracted automatically and may be wrong. Only rely on a fact if the passage "
+    "it points to actually states it, and cite that passage."
+)
+
+
+def build_messages(query: str, hits: list[tuple[Chunk, float]], guarded: bool, notes: list[str],
+                   facts: list[dict] | None = None, budget: int | None = None) -> tuple[list[dict], list[Chunk]]:
+    context, kept = build_context(hits, guarded, budget)
     system = SYSTEM_V2 if guarded else SYSTEM_V1
-    note_block = ("\n\nRetrieval notes:\n" + "\n".join(f"- {n}" for n in notes if not n.startswith("QUARANTINED"))) if (guarded and notes) else ""
-    user = f"Context passages:\n{context}{note_block}\n\nQuestion: {query}"
+    note_block = ("\n\nRetrieval notes:\n" + "\n".join(f"- {n}" for n in notes if n.startswith("CONFLICT"))) if (guarded and notes) else ""
+    fact_block = ""
+    if guarded and facts:
+        number = {c.chunk_id: n for n, c in enumerate(kept, 1)}
+        lines = []
+        for f in facts:
+            refs = [number[e] for e in f["evidence"] if e in number]
+            if refs:
+                lines.append(f"- {f['s']} —{f['p']}→ {f['o']} (see passage {', '.join(f'[{r}]' for r in sorted(set(refs)))})")
+        if lines:
+            fact_block = "\n\nKnowledge-graph facts (multi-hop):\n" + "\n".join(lines)
+            system = system + "\n" + GRAPH_RULE
+    user = f"Context passages:\n{context}{note_block}{fact_block}\n\nQuestion: {query}"
     return [{"role": "system", "content": system}, {"role": "user", "content": user}], kept
 
 

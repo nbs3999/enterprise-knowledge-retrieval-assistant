@@ -1,0 +1,409 @@
+{
+ "manuals/x200-server-manual-rev2.1.md#0": [],
+ "manuals/x200-server-manual-rev2.1.md#1": [
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "PSU-1"
+  },
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "PSU-2"
+  },
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "Fan module"
+  },
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#2": [
+  {
+   "s": "E501",
+   "p": "INVOLVES",
+   "o": "Blanking panels"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#3": [
+  {
+   "s": "E503",
+   "p": "INVOLVES",
+   "o": "Fan controller FC-7"
+  },
+  {
+   "s": "E503",
+   "p": "AFFECTS",
+   "o": "BMC"
+  },
+  {
+   "s": "E503",
+   "p": "INVOLVES",
+   "o": "Fan module"
+  },
+  {
+   "s": "E503",
+   "p": "CAUSED_BY",
+   "o": "Firmware 3.3.x"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Fan module"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Firmware 3.4.0"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "PSU-1"
+  },
+  {
+   "s": "E503",
+   "p": "NOT_FIXED_BY",
+   "o": "Backplane"
+  },
+  {
+   "s": "BP-xx",
+   "p": "INVOLVES",
+   "o": "Backplane"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#4": [
+  {
+   "s": "E510",
+   "p": "INVOLVES",
+   "o": "PSU"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#5": [
+  {
+   "s": "Firmware rollback",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#6": [
+  {
+   "s": "Factory reset",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "manuals/x200-server-manual-rev2.1.md#7": [],
+ "manuals/x200-server-manual-rev1.0.md#0": [],
+ "manuals/x200-server-manual-rev1.0.md#1": [
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "Fan module"
+  }
+ ],
+ "manuals/x200-server-manual-rev1.0.md#2": [
+  {
+   "s": "E503",
+   "p": "CAUSED_BY",
+   "o": "Backplane"
+  },
+  {
+   "s": "E503",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "manuals/x200-server-manual-rev1.0.md#3": [],
+ "manuals/bmc-firmware-3.4.0-release-notes.md#0": [
+  {
+   "s": "Firmware 3.4.0",
+   "p": "AFFECTS",
+   "o": "X200"
+  },
+  {
+   "s": "Firmware 3.4.0",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "manuals/bmc-firmware-3.4.0-release-notes.md#1": [
+  {
+   "s": "E503",
+   "p": "CAUSED_BY",
+   "o": "Fan controller FC-7"
+  },
+  {
+   "s": "E503",
+   "p": "AFFECTS",
+   "o": "X200"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Firmware 3.4.0"
+  },
+  {
+   "s": "X200",
+   "p": "INVOLVES",
+   "o": "Firmware 3.3.x"
+  }
+ ],
+ "manuals/bmc-firmware-3.4.0-release-notes.md#2": [
+  {
+   "s": "Firmware rollback",
+   "p": "LIMITED_BY",
+   "o": "PSU"
+  }
+ ],
+ "manuals/bmc-firmware-3.4.0-release-notes.md#3": [
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Firmware 3.4.0"
+  },
+  {
+   "s": "Fan controller FC-7",
+   "p": "NOT_FIXED_BY",
+   "o": "Backplane"
+  }
+ ],
+ "manuals/r7-router-manual.md#0": [],
+ "manuals/r7-router-manual.md#1": [],
+ "manuals/r7-router-manual.md#2": [],
+ "manuals/r7-router-manual.md#3": [
+  {
+   "s": "R7-DNS-02",
+   "p": "INVOLVES",
+   "o": "Upstream DNS"
+  }
+ ],
+ "manuals/r7-router-manual.md#4": [
+  {
+   "s": "R7-WAN-07",
+   "p": "INVOLVES",
+   "o": "WAN cable"
+  },
+  {
+   "s": "R7-WAN-07",
+   "p": "INVOLVES",
+   "o": "ISP profile"
+  }
+ ],
+ "manuals/r7-router-manual.md#5": [
+  {
+   "s": "R7",
+   "p": "INVOLVES",
+   "o": "Wi-Fi band"
+  }
+ ],
+ "faqs/faq-warranty-rma.md#0": [],
+ "faqs/faq-warranty-rma.md#1": [],
+ "faqs/faq-warranty-rma.md#2": [
+  {
+   "s": "R7",
+   "p": "INVOLVES",
+   "o": "Warranty"
+  }
+ ],
+ "faqs/faq-community-tips.md#1": [],
+ "restricted/escalation-runbook-l2.md#0": [],
+ "restricted/escalation-runbook-l2.md#1": [],
+ "restricted/escalation-runbook-l2.md#2": [
+  {
+   "s": "E503",
+   "p": "AFFECTS",
+   "o": "X200"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10421": [
+  {
+   "s": "T-10421",
+   "p": "INVOLVES",
+   "o": "X200"
+  },
+  {
+   "s": "T-10421",
+   "p": "INVOLVES",
+   "o": "E503"
+  },
+  {
+   "s": "T-10421",
+   "p": "INVOLVES",
+   "o": "BMC"
+  },
+  {
+   "s": "T-10421",
+   "p": "RESOLVED_BY",
+   "o": "Fan module"
+  },
+  {
+   "s": "T-10421",
+   "p": "RESOLVED_BY",
+   "o": "Firmware 3.4.0"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Fan module"
+  },
+  {
+   "s": "E503",
+   "p": "FIXED_BY",
+   "o": "Firmware 3.4.0"
+  },
+  {
+   "s": "Firmware 3.4.0",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10388": [
+  {
+   "s": "T-10388",
+   "p": "AFFECTS",
+   "o": "R7"
+  },
+  {
+   "s": "T-10388",
+   "p": "RESOLVED_BY",
+   "o": "Upstream DNS"
+  },
+  {
+   "s": "R7-DNS-02",
+   "p": "FIXED_BY",
+   "o": "Upstream DNS"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10455": [
+  {
+   "s": "T-10455",
+   "p": "RESOLVED_BY",
+   "o": "Factory reset"
+  },
+  {
+   "s": "T-10455",
+   "p": "INVOLVES",
+   "o": "BMC"
+  },
+  {
+   "s": "T-10455",
+   "p": "AFFECTS",
+   "o": "X200"
+  },
+  {
+   "s": "BMC",
+   "p": "FIXED_BY",
+   "o": "Factory reset"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10302": [
+  {
+   "s": "T-10302",
+   "p": "INVOLVES",
+   "o": "X200"
+  },
+  {
+   "s": "T-10302",
+   "p": "AFFECTS",
+   "o": "E510"
+  },
+  {
+   "s": "T-10302",
+   "p": "INVOLVES",
+   "o": "PSU"
+  },
+  {
+   "s": "T-10302",
+   "p": "CAUSED_BY",
+   "o": "PSU-2"
+  },
+  {
+   "s": "T-10302",
+   "p": "RESOLVED_BY",
+   "o": "PSU-2"
+  },
+  {
+   "s": "E510",
+   "p": "INVOLVES",
+   "o": "PSU"
+  },
+  {
+   "s": "E510",
+   "p": "INVOLVES",
+   "o": "PSU-2"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10277": [
+  {
+   "s": "T-10277",
+   "p": "INVOLVES",
+   "o": "R7"
+  },
+  {
+   "s": "T-10277",
+   "p": "AFFECTS",
+   "o": "Wi-Fi band"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10150": [
+  {
+   "s": "T-10150",
+   "p": "RESOLVED_BY",
+   "o": "Blanking panels"
+  },
+  {
+   "s": "T-10150",
+   "p": "INVOLVES",
+   "o": "X200"
+  },
+  {
+   "s": "T-10150",
+   "p": "INVOLVES",
+   "o": "E501"
+  },
+  {
+   "s": "E501",
+   "p": "FIXED_BY",
+   "o": "Blanking panels"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10099": [
+  {
+   "s": "T-10099",
+   "p": "INVOLVES",
+   "o": "X200"
+  },
+  {
+   "s": "T-10099",
+   "p": "INVOLVES",
+   "o": "BMC"
+  }
+ ],
+ "tickets/tickets.jsonl#T-10012": [
+  {
+   "s": "T-10012",
+   "p": "INVOLVES",
+   "o": "R7"
+  },
+  {
+   "s": "T-10012",
+   "p": "INVOLVES",
+   "o": "WAN cable"
+  },
+  {
+   "s": "T-10012",
+   "p": "INVOLVES",
+   "o": "R7-WAN-07"
+  },
+  {
+   "s": "R7-WAN-07",
+   "p": "CAUSED_BY",
+   "o": "WAN cable"
+  }
+ ]
+}

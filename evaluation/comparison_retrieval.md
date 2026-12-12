@@ -1,17 +1,19 @@
 # V1 vs V2 (retrieval + gate only)
 
-| Metric | V1 | V2 |
-|---|---|---|
-| k | 5 | 5 |
-| llm | False | False |
-| items | 27 | 27 |
-| cutoff | 0.478 | 0.4 |
-| precision_at_k | 0.471 | 0.417 |
-| recall_at_k | 0.975 | 1.0 |
-| hit_rate | 1 | 1 |
-| false_idk_rate | 0.05 | 0.0 |
-| false_answer_rate | 0.143 | 0.143 |
-| access_leaks | 0 | 0 |
-| latency_mean_ms | 17.1 | 19.7 |
-| latency_p95_ms | 20.5 | 24.3 |
-| cost_usd | 0.0 | 0.0 |
+| Metric | V1 | V2 | V3 |
+|---|---|---|---|
+| k | 3 | 3 | 3 |
+| llm | False | False | False |
+| items | 32 | 32 | 32 |
+| cutoff | 0.478 | 0.4 | 0.4 |
+| precision_at_k | 0.567 | 0.537 | 0.515 |
+| recall_at_k | 0.84 | 1.0 | 1.0 |
+| hit_rate | 0.92 | 1 | 1 |
+| evidence_recall_chunk_level | 0.8 | 0.96 | 1 |
+| evidence_recall_multihop | 0.6 | 1 | 1 |
+| false_idk_rate | 0.04 | 0.04 | 0.04 |
+| false_answer_rate | 0.143 | 0.0 | 0.0 |
+| access_leaks | 0 | 0 | 0 |
+| latency_mean_ms | 21.4 | 21.9 | 28.2 |
+| latency_p95_ms | 29.3 | 27.2 | 37.9 |
+| cost_usd | 0.0 | 0.0 | 0.0 |

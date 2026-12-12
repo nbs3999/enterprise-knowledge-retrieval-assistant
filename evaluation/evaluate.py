@@ -1,6 +1,6 @@
 """Evaluate pipeline versions against evaluation/golden_dataset.json.
 
-    python -m evaluation.evaluate --version both            # retrieval + gate only (free, no LLM)
+    python -m evaluation.evaluate --version all             # retrieval + gate only (free, no LLM)
     python -m evaluation.evaluate --version both --llm      # + generation, citation checks, LLM-judged groundedness
 
 Retrieval metrics (answerable items with expected sources, document level over the top-k):
@@ -43,8 +43,13 @@ JUDGE_SYSTEM = (
 
 
 def judge(item: dict, resp, chat=llm.chat) -> dict:
-    ctx = "\n\n".join(f"[{s['n']}] ({s['source']}) {s['text']}" for s in resp.sources)
-    user = (f"Context passages:\n{ctx}\n\nAnswer:\n{resp.answer}\n\n"
+    # The judge must see EXACTLY what the assistant saw (passages, retrieval notes and, for V3, the knowledge-graph facts).
+    gen = next((s for s in resp.trace if s["key"] == "generate" and s["data"].get("prompt")), None)
+    if gen:
+        ctx = gen["data"]["prompt"].rsplit("\n\nQuestion:", 1)[0].removeprefix("Context passages:\n")
+    else:
+        ctx = "\n\n".join(f"[{s['n']}] ({s['source']}) {s['text']}" for s in resp.sources)
+    user = (f"Context shown to the assistant (passages, retrieval notes, graph facts):\n{ctx}\n\nAnswer:\n{resp.answer}\n\n"
             f"Expected facts: {json.dumps(item['expected_facts'])}")
     out = chat(config.MODEL_JUDGE, [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}],
                max_tokens=1000, temperature=0.0)
@@ -66,6 +71,7 @@ def citations_valid(resp) -> bool:
 def evaluate_version(copilot: Copilot, version: str, k: int, use_llm: bool) -> tuple[dict, list[dict]]:
     items = json.loads(GOLDEN.read_text(encoding="utf-8"))["items"]
     FAILURES.clear()
+    config.TOP_K[version] = k   # make --k actually apply (ask() reads the per-version top-k from config)
     rows, lat, cost = [], [], 0.0
     for it in items:
         resp = copilot.ask(it["question"], it.get("user_tier", "L1"), version=version, use_llm=use_llm)
@@ -109,6 +115,7 @@ def evaluate_version(copilot: Copilot, version: str, k: int, use_llm: bool) -> t
         "recall_at_k": round(statistics.mean(r["recall"] for r in scored), 3),
         "hit_rate": round(statistics.mean(r["hit"] for r in scored), 3),
         "evidence_recall_chunk_level": round(statistics.mean(r["evidence_hit"] for r in rows if "evidence_hit" in r), 3),
+        "evidence_recall_multihop": round(statistics.mean(r["evidence_hit"] for r in rows if r["type"] == "multi_hop" and "evidence_hit" in r), 3),
         "false_idk_rate": round(sum(not r["answered"] for r in ans_items) / len(ans_items), 3),
         "false_answer_rate": round(sum(r["answered"] for r in una_items) / len(una_items), 3),
         "access_leaks": sum(r["leak"] for r in rows),
@@ -138,14 +145,14 @@ def markdown(summaries: list[dict]) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", default="both", choices=["v1", "v2", "both"])
+    ap.add_argument("--version", default="both", choices=["v1", "v2", "v3", "both", "all"])
     ap.add_argument("--k", type=int, default=None, help="override top-k (default: per-version value from config)")
     ap.add_argument("--llm", action="store_true", help="call the LLM for answers and the judge (costs money)")
     args = ap.parse_args()
 
     cp = Copilot(log=False)
-    versions = ["v1", "v2"] if args.version == "both" else [args.version]
-    suffix = "_llm" if args.llm else "_retrieval"
+    versions = {"both": ["v1", "v2"], "all": ["v1", "v2", "v3"]}.get(args.version, [args.version])
+    suffix = ("_llm" if args.llm else "_retrieval") + (f"_k{args.k}" if args.k else "")
     summaries = []
     for v in versions:
         summary, rows = evaluate_version(cp, v, args.k or config.TOP_K[v], args.llm)

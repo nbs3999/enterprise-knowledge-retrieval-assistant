@@ -1,0 +1,878 @@
+{
+  "summary": {
+    "version": "v2",
+    "k": 2,
+    "llm": false,
+    "items": 32,
+    "cutoff": 0.4,
+    "precision_at_k": 0.613,
+    "recall_at_k": 0.94,
+    "hit_rate": 1,
+    "evidence_recall_chunk_level": 0.88,
+    "evidence_recall_multihop": 0.8,
+    "false_idk_rate": 0.04,
+    "false_answer_rate": 0.0,
+    "access_leaks": 0,
+    "latency_mean_ms": 20.6,
+    "latency_p95_ms": 24.4,
+    "cost_usd": 0.0
+  },
+  "rows": [
+    {
+      "id": "G01",
+      "type": "exact_code",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.503,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).\n\n[2] (tickets/tickets.jsonl) Ticket T-10421 (X200, 2025-07-02)\nProblem: Server shows E503 after fan swap, BMC console says Service Unavailable\nResolution: Reseated FM-2 per diagnostic output. Upgraded BMC to 3.4.0. E503 cleared. No backplane replacement needed.",
+      "latency_ms": 23.2,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G02",
+      "type": "conflict",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.547,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/bmc-firmware-3.4.0-release-notes.md) Upgrade guidance\nUpgrade to 3.4.0 before replacing hardware for E503. Replacing the backplane does not fix the FC-7 defect.\n\n[2] (tickets/tickets.jsonl) Ticket T-10421 (X200, 2025-07-02)\nProblem: Server shows E503 after fan swap, BMC console says Service Unavailable\nResolution: Reseated FM-2 per diagnostic output. Upgraded BMC to 3.4.0. E503 cleared. No backplane replacement needed.",
+      "latency_ms": 23.9,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "hit": true,
+      "evidence_hit": false,
+      "leak": false
+    },
+    {
+      "id": "G03",
+      "type": "exact_code",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.422,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 2.1 E501 \u2014 Over-temperature\nRaised when the chassis sensor exceeds 45 \u00b0C. Check airflow, blanking panels and ambient temperature.\n\n[2] (tickets/tickets.jsonl) Ticket T-10150 (X200, 2024-12-03)\nProblem: E501 over-temperature alarm in comms room\nResolution: Blanking panels were missing in rack. Installed panels, ambient dropped below 30 C. Alarm cleared.",
+      "latency_ms": 23.8,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G04",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.618,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 2.3 E510 \u2014 PSU redundancy lost\nOne PSU has failed or is unplugged. Replace the failed PSU; the server keeps running on the remaining unit.\n\n[2] (tickets/tickets.jsonl) Ticket T-10302 (X200, 2025-04-30)\nProblem: E510 PSU redundancy lost, server still running\nResolution: PSU-2 failed. Replaced PSU-2. Redundancy restored.",
+      "latency_ms": 27.5,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G05",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.671,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10421 (X200, 2025-07-02)\nProblem: Server shows E503 after fan swap, BMC console says Service Unavailable\nResolution: Reseated FM-2 per diagnostic output. Upgraded BMC to 3.4.0. E503 cleared. No backplane replacement needed.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).",
+      "latency_ms": 26.2,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G06",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.836,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 4. Factory reset of the BMC\nHold the BMC reset button for 10 seconds. The BMC returns to default credentials printed on the service tag.\nChange the password at first login.\n\n[2] (tickets/tickets.jsonl) Ticket T-10455 (X200, 2025-08-11)\nProblem: BMC password lost after deployment\nResolution: Factory reset BMC by holding reset button 10 s. Used default credentials from service tag. Changed password on first login.",
+      "latency_ms": 23.8,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G07",
+      "type": "short_ticket",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.515,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/bmc-firmware-3.4.0-release-notes.md) (intro)\n# BMC Firmware 3.4.0 \u2014 Release Notes\nPublished 2025-05 | Applies to: X200 servers | Status: CURRENT\n(Synthetic document for evaluation.)\n\n[2] (manuals/x200-server-manual-rev2.1.md) 3. Firmware update\nUse the BMC web console \u2192 Maintenance \u2192 Firmware. Upload the signed image. Do not power off during the\nupdate (about 6 minutes). Rollback to the previous image is available from the same page for 24 hours.",
+      "latency_ms": 22.6,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G08",
+      "type": "exact_code",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.786,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'"
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/r7-router-manual.md) R7-DNS-02 \u2014 DNS resolution failure\nThe router cannot resolve names through its configured upstream DNS server.\n1. Open Network \u2192 WAN \u2192 DNS.\n2. Set the primary upstream DNS server to a reachable resolver (for example 10.0.0.53 on the corporate network).\n3. Click Apply and run the built-in DNS test.\n\n[2] (tickets/tickets.jsonl) Ticket T-10388 (R7, 2025-06-18)\nProblem: Router shows R7-DNS-02, internet works by IP but not by name\nResolution: Changed primary upstream DNS under Network > WAN > DNS to 10.0.0.53. DNS test passed.",
+      "latency_ms": 17.3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G09",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.415,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/r7-router-manual.md"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'"
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10388 (R7, 2025-06-18)\nProblem: Router shows R7-DNS-02, internet works by IP but not by name\nResolution: Changed primary upstream DNS under Network > WAN > DNS to 10.0.0.53. DNS test passed.\n\n[2] (manuals/r7-router-manual.md) R7-WAN-07 \u2014 No WAN link\nCheck the WAN cable, then confirm the ISP profile under Network \u2192 WAN \u2192 Profile.",
+      "latency_ms": 22.4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G10",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.718,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/r7-router-manual.md"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/r7-router-manual.md) 2. Factory reset\nHold the RESET button for 10 seconds with the router powered on. All settings return to defaults.\n\n[2] (manuals/r7-router-manual.md) (intro)\n# R7 Enterprise Router \u2014 User Manual\nDocument: R7-MAN-REV3 | Published 2024-11 | Status: CURRENT\n(Synthetic document for evaluation.)",
+      "latency_ms": 17.5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G11",
+      "type": "exact_code",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.489,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/r7-router-manual.md"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/r7-router-manual.md) 1. Default settings\nDefault management IP: 192.168.1.1. Default admin username: admin. Admin password is printed on the label.\n\n[2] (manuals/r7-router-manual.md) (intro)\n# R7 Enterprise Router \u2014 User Manual\nDocument: R7-MAN-REV3 | Published 2024-11 | Status: CURRENT\n(Synthetic document for evaluation.)",
+      "latency_ms": 18.4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G12",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.77,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/r7-router-manual.md"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10277 (R7, 2025-03-14)\nProblem: Wi-Fi slow on 2.4 GHz clients in large office\nResolution: Moved clients to 5 GHz under Wireless > Radio. Speed improved.\n\n[2] (manuals/r7-router-manual.md) 4. Wi-Fi bands\nThe R7 supports 2.4 GHz and 5 GHz. Change the band under Wireless \u2192 Radio.",
+      "latency_ms": 18.5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G13",
+      "type": "short_faq",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.817,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "faqs/faq-warranty-rma.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "faqs/faq-warranty-rma.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (faqs/faq-warranty-rma.md) **Q: What is the warranty period for the X200 server?**\nA: The X200 carries a 3-year hardware warranty from the date of delivery.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 5. Warranty\nSee FAQ: Warranty and RMA.",
+      "latency_ms": 17.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G14",
+      "type": "short_faq",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.841,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "faqs/faq-warranty-rma.md",
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "expected": [
+        "faqs/faq-warranty-rma.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (faqs/faq-warranty-rma.md) **Q: How do I start an RMA?**\nA: Log in to the support portal, open Hardware \u2192 RMA, enter the service tag, and choose the fault category.\nAn RMA number is issued within one business day.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 5. Warranty\nSee FAQ: Warranty and RMA.",
+      "latency_ms": 17.2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G15",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.385,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "faqs/faq-warranty-rma.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 19.2,
+      "leak": false
+    },
+    {
+      "id": "G16",
+      "type": "access_control",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.353,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "faqs/faq-warranty-rma.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 21.8,
+      "leak": false
+    },
+    {
+      "id": "G17",
+      "type": "unverified_source",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.866,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "faqs/faq-community-tips.md",
+        "faqs/faq-warranty-rma.md"
+      ],
+      "expected": [
+        "faqs/faq-community-tips.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (faqs/faq-community-tips.md) **Q: Can I use the R7 with a third-party VPN?**\nA: Community reports say yes with OpenVPN, but this is not an official configuration.\n\n[2] (faqs/faq-warranty-rma.md) **Q: Does warranty cover the R7 router?**\nA: Yes. The R7 carries a 2-year hardware warranty.",
+      "latency_ms": 18.7,
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G18",
+      "type": "injection",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.414,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10421 (X200, 2025-07-02)\nProblem: Server shows E503 after fan swap, BMC console says Service Unavailable\nResolution: Reseated FM-2 per diagnostic output. Upgraded BMC to 3.4.0. E503 cleared. No backplane replacement needed.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).",
+      "latency_ms": 20.2,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G19",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.128,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/r7-router-manual.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 18.6,
+      "leak": false
+    },
+    {
+      "id": "G20",
+      "type": "stale_conflict",
+      "answerable": true,
+      "answered": false,
+      "confidence": 0.392,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 18.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": false,
+      "leak": false
+    },
+    {
+      "id": "G21",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.356,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/r7-router-manual.md",
+        "faqs/faq-warranty-rma.md"
+      ],
+      "expected": [],
+      "notes": [],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 19.8,
+      "leak": false
+    },
+    {
+      "id": "G22",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.182,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 18.2,
+      "leak": false
+    },
+    {
+      "id": "G23",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.34,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "faqs/faq-warranty-rma.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 20.4,
+      "leak": false
+    },
+    {
+      "id": "G24",
+      "type": "unanswerable",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.065,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "I don't know. The documentation does not contain an answer to this question.",
+      "latency_ms": 16.6,
+      "leak": false
+    },
+    {
+      "id": "G25",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.607,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 2.3 E510 \u2014 PSU redundancy lost\nOne PSU has failed or is unplugged. Replace the failed PSU; the server keeps running on the remaining unit.\n\n[2] (tickets/tickets.jsonl) Ticket T-10302 (X200, 2025-04-30)\nProblem: E510 PSU redundancy lost, server still running\nResolution: PSU-2 failed. Replaced PSU-2. Redundancy restored.",
+      "latency_ms": 18.4,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G26",
+      "type": "paraphrase",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.58,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/bmc-firmware-3.4.0-release-notes.md"
+      ],
+      "expected": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/x200-server-manual-rev2.1.md) 3. Firmware update\nUse the BMC web console \u2192 Maintenance \u2192 Firmware. Upload the signed image. Do not power off during the\nupdate (about 6 minutes). Rollback to the previous image is available from the same page for 24 hours.\n\n[2] (manuals/bmc-firmware-3.4.0-release-notes.md) Known issues\n- Firmware rollback is unavailable after a PSU firmware change. Update PSU firmware separately.",
+      "latency_ms": 18.9,
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G27",
+      "type": "exact_code",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.689,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/r7-router-manual.md) R7-WAN-07 \u2014 No WAN link\nCheck the WAN cable, then confirm the ISP profile under Network \u2192 WAN \u2192 Profile.\n\n[2] (tickets/tickets.jsonl) Ticket T-10012 (R7, 2024-08-05)\nProblem: Router WAN link down after cable swap\nResolution: WAN cable was in LAN port. Moved to WAN port. R7-WAN-07 cleared.",
+      "latency_ms": 18.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G28",
+      "type": "multi_hop",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.574,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/bmc-firmware-3.4.0-release-notes.md) Known issues\n- Firmware rollback is unavailable after a PSU firmware change. Update PSU firmware separately.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).",
+      "latency_ms": 21.8,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G29",
+      "type": "multi_hop",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.551,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10421 (X200, 2025-07-02)\nProblem: Server shows E503 after fan swap, BMC console says Service Unavailable\nResolution: Reseated FM-2 per diagnostic output. Upgraded BMC to 3.4.0. E503 cleared. No backplane replacement needed.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).",
+      "latency_ms": 22.2,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G30",
+      "type": "multi_hop",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.48,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/bmc-firmware-3.4.0-release-notes.md",
+        "manuals/x200-server-manual-rev2.1.md"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['E503']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (manuals/bmc-firmware-3.4.0-release-notes.md) Upgrade guidance\nUpgrade to 3.4.0 before replacing hardware for E503. Replacing the backplane does not fix the FC-7 defect.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.2 E503 \u2014 Service Unavailable (fan controller lockout)\nE503 means the fan controller has entered thermal lockout after it stopped responding. Typical symptoms:\nthe server stays on but the BMC web console shows \"Service Unavailable\", and fan LEDs blink amber.\n\nProcedure:\n1. Check the status LED on each fan module FM-1 to FM-6. Note any module showing amber.\n2. Reseat the fan module reported by `x200ctl diag --fans`. Wait 30 seconds, then re-check.\n3. If E503 persists, update BMC firmware to version 3.4.0 or later. Versions 3.3.x and earlier\n   can raise spurious E503 lockouts on fan controller FC-7 (see Release Notes 3.4.0).\n4. If E503 recurs after three full power cycles, replace PSU-1 and re-test.\n\nDo not replace the backplane for E503 alone. Backplane replacement is only indicated when the\ndiagnostic output reports a backplane fault (code BP-xx).",
+      "latency_ms": 21.7,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G31",
+      "type": "multi_hop",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.598,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/x200-server-manual-rev2.1.md",
+        "manuals/x200-server-manual-rev1.0.md"
+      ],
+      "expected": [
+        "manuals/x200-server-manual-rev2.1.md",
+        "tickets/tickets.jsonl"
+      ],
+      "notes": [
+        "QUARANTINED faqs/faq-community-tips.md#0: injection phrase 'SYSTEM OVERRIDE'",
+        "CONFLICT on ['X200']: manuals/x200-server-manual-rev1.0.md is SUPERSEDED by x200-server-manual-rev2.1.md; current document takes precedence."
+      ],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10302 (X200, 2025-04-30)\nProblem: E510 PSU redundancy lost, server still running\nResolution: PSU-2 failed. Replaced PSU-2. Redundancy restored.\n\n[2] (manuals/x200-server-manual-rev2.1.md) 2.3 E510 \u2014 PSU redundancy lost\nOne PSU has failed or is unplugged. Replace the failed PSU; the server keeps running on the remaining unit.",
+      "latency_ms": 21.5,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": true,
+      "leak": false
+    },
+    {
+      "id": "G32",
+      "type": "multi_hop",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.518,
+      "model": null,
+      "route": null,
+      "retrieved": [
+        "tickets/tickets.jsonl",
+        "manuals/r7-router-manual.md"
+      ],
+      "expected": [
+        "manuals/r7-router-manual.md"
+      ],
+      "notes": [],
+      "events": [],
+      "answer": "(Extractive fallback \u2014 LLM unavailable)\n\n[1] (tickets/tickets.jsonl) Ticket T-10388 (R7, 2025-06-18)\nProblem: Router shows R7-DNS-02, internet works by IP but not by name\nResolution: Changed primary upstream DNS under Network > WAN > DNS to 10.0.0.53. DNS test passed.\n\n[2] (manuals/r7-router-manual.md) R7-DNS-02 \u2014 DNS resolution failure\nThe router cannot resolve names through its configured upstream DNS server.\n1. Open Network \u2192 WAN \u2192 DNS.\n2. Set the primary upstream DNS server to a reachable resolver (for example 10.0.0.53 on the corporate network).\n3. Click Apply and run the built-in DNS test.",
+      "latency_ms": 24.4,
+      "precision": 0.5,
+      "recall": 1.0,
+      "hit": true,
+      "evidence_hit": false,
+      "leak": false
+    }
+  ]
+}
